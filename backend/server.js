@@ -1,16 +1,26 @@
-require('dotenv').config();
-const app = require('./src/app');
-const { connectDB } = require('./database/db');
-const path = require('path');
+import express from 'express';
+import path from 'path';
+import productRoutes from './routes/product.route.js';
+import dotenv from 'dotenv';
+import { connectDB } from './database/db.js';
+// It's best practice to call dotenv.config() at the top of your entry file.
+dotenv.config();
+
+const app = express();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use("/api/products", productRoutes);
 // Connect to the database
 connectDB();
 const PORT = process.env.PORT || 3000;
 
-const publicPath = path.join(__dirname, '../frontend/dist');
+const __dirname = path.resolve();
+
 if (process.env.NODE_ENV === 'production') {
-    app.use(express.static(publicPath));
-    app.get('*', (req, res) => {
-        res.sendFile(path.resolve(publicPath, 'index.html', 'frontend', 'dist'));
+    app.use(express.static(path.join(__dirname, '/frontend/dist')));
+    app.get(/^(?!\/api).*/, (req, res) => {
+        res.sendFile(path.resolve(__dirname,  'frontend', 'dist', 'index.html'));
     });
 }
 

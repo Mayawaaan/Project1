@@ -1,6 +1,6 @@
-const express = require('express');
-const Product = require('../models/product.model');
-const mongoose = require('mongoose');
+import express from 'express';
+import Product from '../models/product.model.js';
+import mongoose from 'mongoose';
 const router = express.Router();
 const {
     getProducts,
@@ -8,7 +8,7 @@ const {
     updateProduct,
     deleteProduct,
     deleteProducts
-} = require('../controllers/product.controller');
+} = await import('../controllers/product.controller.js');
 
 
 router.get('/', getProducts);
@@ -17,4 +17,4 @@ router.put('/:id', updateProduct);
 router.delete('/', deleteProducts);
 router.delete('/:id', deleteProduct)
 
-module.exports = router;
+export default router;

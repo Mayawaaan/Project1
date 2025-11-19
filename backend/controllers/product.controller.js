@@ -1,5 +1,5 @@
-const Product = require('../models/product.model');
-const mongoose = require('mongoose');
+import Product from '../models/product.model.js';
+import mongoose from 'mongoose';
 
 
 const getProducts = async(req, res) => {
@@ -64,4 +64,4 @@ const deleteProducts = async(req, res) => {
     }
 };
 
-module.exports = { getProducts, createProduct, updateProduct, deleteProduct, deleteProducts };
+export { getProducts, createProduct, updateProduct, deleteProduct, deleteProducts };

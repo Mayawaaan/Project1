@@ -1,7 +1,8 @@
-const express = require('express');
+import express from 'express';
+import productRoutes from './routes/product.route.js';
+import mongoose from 'mongoose';
 const app = express();
-const Product = require('../models/product.model');
-const productRoutes = require('../routes/product.route');
+
 
 app.use(express.json());
 

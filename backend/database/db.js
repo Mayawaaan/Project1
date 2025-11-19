@@ -1,8 +1,9 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 // Connect to the database
 function connectDB() {
-    mongoose.connect(process.env.MONGO_URI)
+    const MONGO_URI = process.env.MONGO_URI;
+    mongoose.connect(MONGO_URI)
         .then(() => {
             console.log('Connected to MongoDB');
         }).catch((err) => {
@@ -10,4 +11,4 @@ function connectDB() {
         });
 }
 
-module.exports = { connectDB };
+export { connectDB };
