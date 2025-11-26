@@ -1,5 +1,3 @@
-Markdown
-
 # Store App (Project1)
 
 A full-stack web application designed to manage a store's inventory. This project demonstrates fundamental CRUD (Create, Read, Update, Delete) operations, allowing users to efficiently handle product data.
